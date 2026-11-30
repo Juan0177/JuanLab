@@ -75,6 +75,8 @@ export default {
 // DISCORD_WEBHOOK_URL (webhook del canale). Variabile facoltativa: GITHUB_REPO (Juan0177/Juan-optimizer).
 
 const FEEDBACK_KINDS = { bug: 'Bug', idea: 'Idea', other: 'Altro' };
+// (on Discord: the server is in English)
+const DISCORD_KINDS = { bug: 'Bug', idea: 'Idea', other: 'Other' };
 const FEEDBACK_COLORS = { bug: 0xe5484d, idea: 0xd4a94a, other: 0x8b8d98 };
 const FEEDBACK_LABELS = { bug: 'bug', idea: 'enhancement', other: 'question' };
 const MAX_BODY_BYTES = 12_000_000;
@@ -158,15 +160,15 @@ async function createIssue(env, data) {
 
 async function sendDiscord(env, data, issueUrl) {
   const fields = [
-    data.page && { name: 'Pagina', value: `\`${data.page.replace(/`/g, '').slice(0, 200)}\``, inline: true },
-    data.version && { name: 'Versione', value: `v${data.version}${data.build ? ` (${data.build})` : ''}`, inline: true },
-    data.contact && { name: 'Contatto', value: noPing(data.contact) },
-    issueUrl ? { name: 'Issue', value: issueUrl } : { name: 'Issue', value: 'non creata (GitHub non ha risposto)' },
+    data.page && { name: 'Page', value: `\`${data.page.replace(/`/g, '').slice(0, 200)}\``, inline: true },
+    data.version && { name: 'Version', value: `v${data.version}${data.build ? ` (${data.build})` : ''}`, inline: true },
+    data.contact && { name: 'Contact', value: noPing(data.contact) },
+    issueUrl ? { name: 'Issue', value: issueUrl } : { name: 'Issue', value: 'not created (GitHub did not answer)' },
   ].filter(Boolean);
   const files = [...data.images];
   if (data.context)
     files.push({
-      name: 'dettagli.json',
+      name: 'details.json',
       type: 'application/json',
       bytes: new TextEncoder().encode(JSON.stringify(data.context, null, 2)),
     });
@@ -175,7 +177,7 @@ async function sendDiscord(env, data, issueUrl) {
     allowed_mentions: { parse: [] },
     embeds: [
       {
-        title: `${FEEDBACK_KINDS[data.kind]}: ${data.message.split('\n')[0].slice(0, 200)}`,
+        title: `${DISCORD_KINDS[data.kind]}: ${data.message.split('\n')[0].slice(0, 200)}`,
         ...(issueUrl && { url: issueUrl }),
         description: data.message.slice(0, 4000),
         color: FEEDBACK_COLORS[data.kind],
