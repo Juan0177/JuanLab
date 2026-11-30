@@ -18,7 +18,7 @@ Le risposte restano in cache 5 minuti. Se Akasha risponde con una pagina invece 
 Il pulsante **Feedback** di Juan-optimizer manda i messaggi a `POST /feedback` di questo Worker, che:
 
 - apre una **issue pubblica** su `Juan0177/Juan-optimizer` con tipo (Bug, Idea, Altro), messaggio, pagina e versione, etichette `feedback` e `bug`/`enhancement`/`question`;
-- manda un **messaggio su Discord** con tutto: anche il nome Discord di chi scrive, fino a 3 screenshot e, se spuntati, i dettagli della pagina e della squadra (`dettagli.json`). Questi restano privati: nella issue non ci sono.
+- manda un **messaggio su Discord** con tutto: anche il nome Discord di chi scrive, fino a 3 screenshot e, se spuntati, i dettagli della pagina e della squadra (`details.json`). Questi restano privati: nella issue non ci sono.
 
 Protezioni: accetta solo richieste da `ALLOWED_ORIGINS`, al massimo 5 invii all'ora per indirizzo IP, un campo nascosto che compilano solo i bot, messaggi fino a 4000 caratteri; le menzioni (`@everyone`, `@nome`) non avvisano nessuno.
 
