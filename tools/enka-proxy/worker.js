@@ -5,6 +5,7 @@
 //   https://<nome>.<account>.workers.dev/akasha/builds/<uid>?page=<n>    build salvate su Akasha (100 per pagina)
 //   https://<nome>.<account>.workers.dev/akasha/artifacts/<uid>/<md5>    i 5 manufatti di una build di Akasha
 //   POST https://<nome>.<account>.workers.dev/feedback                    il pulsante Feedback di Juan-optimizer
+//   POST https://<nome>.<account>.workers.dev/discord/interactions        i pulsanti del bot delle decisioni del sync
 // Le letture sono in sola lettura; l'unico POST è il feedback, che apre una issue su GitHub e manda il
 // messaggio su Discord con le chiavi salvate come secret del Worker (vedi README.md).
 const ALLOWED_ORIGINS = ['https://juan0177.github.io', 'http://localhost:8765'];
@@ -25,6 +26,11 @@ export default {
       new Response(JSON.stringify({ error }), { status, headers: { ...cors, 'Content-Type': 'application/json' } });
 
     const url = new URL(request.url);
+    // (chiamato dai server di Discord, non dal browser: niente CORS)
+    if (url.pathname.replace(/\/+$/, '') === '/discord/interactions') {
+      if (request.method !== 'POST') return new Response('Metodo non permesso', { status: 405 });
+      return discordInteraction(request, env);
+    }
     if (url.pathname.replace(/\/+$/, '') === '/feedback') {
       if (request.method !== 'POST') return fail(405, 'Metodo non permesso');
       return feedback(request, env, origin, fail, cors);
@@ -255,4 +261,158 @@ async function feedback(request, env, origin, fail, cors) {
   const delivered = (env.GITHUB_TOKEN && !issueError) || (env.DISCORD_WEBHOOK_URL && !discordError);
   if (!delivered) return fail(502, `Invio non riuscito (${[issueError, discordError].filter(Boolean).join(', ')})`);
   return ok({ issue: issueUrl });
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Decisioni del sync di Stellar: il workflow juanlab-decisions.yml di Juan-optimizer manda su Discord, con il
+// bot, le issue con l'etichetta `decisione` e un pulsante per ogni opzione. Discord manda i clic qui
+// (Interactions Endpoint URL dell'applicazione); la scelta diventa un commento nella issue, che il sync
+// programmato legge al giro dopo.
+// Variabili del Worker: DISCORD_PUBLIC_KEY (Public Key dell'applicazione) e DISCORD_USER_ID (l'unico utente che
+// può decidere); usa lo stesso GITHUB_TOKEN del feedback (Issues: Read and write su Juan-optimizer).
+// Testi su Discord in inglese (come il server); commenti nella issue in italiano.
+
+const DECISION_ANSWER_MAX = 2000;
+
+const hexBytes = (hex) => Uint8Array.from((hex || '').match(/[0-9a-f]{2}/gi) || [], (h) => parseInt(h, 16));
+
+/** La firma Ed25519 che Discord mette su ogni richiesta (senza, Discord non accetta l'endpoint) */
+async function discordSignatureOk(request, body, publicKey) {
+  const signature = request.headers.get('X-Signature-Ed25519');
+  const timestamp = request.headers.get('X-Signature-Timestamp');
+  if (!signature || !timestamp || !publicKey) return false;
+  const key = hexBytes(publicKey);
+  const data = new TextEncoder().encode(timestamp + body);
+  // (nome standard; i Worker più vecchi conoscono solo NODE-ED25519)
+  for (const algorithm of [{ name: 'Ed25519' }, { name: 'NODE-ED25519', namedCurve: 'NODE-ED25519' }]) {
+    try {
+      const cryptoKey = await crypto.subtle.importKey('raw', key, algorithm, false, ['verify']);
+      return await crypto.subtle.verify(algorithm, cryptoKey, hexBytes(signature), data);
+    } catch {
+      // prova il nome successivo
+    }
+  }
+  return false;
+}
+
+const discordJson = (data) => new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
+/** Un messaggio che vede solo chi ha cliccato */
+const discordPrivate = (content) => discordJson({ type: 4, data: { content, flags: 64 } });
+
+async function commentIssue(env, issue, body) {
+  const repo = env.GITHUB_REPO || 'Juan0177/Juan-optimizer';
+  const res = await fetch(`https://api.github.com/repos/${repo}/issues/${issue}/comments`, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${env.GITHUB_TOKEN}`,
+      Accept: 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      'User-Agent': 'JuanLab-decisioni/1.0',
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ body }),
+  });
+  if (!res.ok) throw new Error(`GitHub ${res.status}`);
+}
+
+/** Il valore di un campo di testo di un modal (nelle righe classiche o nei componenti con etichetta) */
+function modalValue(components, id) {
+  for (const c of components || []) {
+    if (c.custom_id === id && typeof c.value === 'string') return c.value;
+    const inner = modalValue(c.components || (c.component ? [c.component] : []), id);
+    if (inner !== undefined) return inner;
+  }
+  return undefined;
+}
+
+/** Il messaggio del bot dopo la scelta: stessi testi, solo il link alla issue e la riga con la scelta */
+function decidedMessage(message, line) {
+  const links = (message?.components || [])
+    .map((row) => ({ ...row, components: (row.components || []).filter((b) => b.style === 5) }))
+    .filter((row) => row.components.length);
+  return discordJson({
+    type: 7,
+    data: {
+      content: `${message?.content || ''}\n${line}`.slice(0, 2000),
+      embeds: message?.embeds || [],
+      components: links,
+      allowed_mentions: { parse: [] },
+    },
+  });
+}
+
+async function discordInteraction(request, env) {
+  const body = await request.text();
+  if (!(await discordSignatureOk(request, body, env.DISCORD_PUBLIC_KEY)))
+    return new Response('Firma non valida', { status: 401 });
+  let interaction;
+  try {
+    interaction = JSON.parse(body);
+  } catch {
+    return new Response('Richiesta non valida', { status: 400 });
+  }
+  if (interaction.type === 1) return discordJson({ type: 1 }); // PING di verifica di Discord
+
+  const userId = interaction.member?.user?.id || interaction.user?.id;
+  if (!env.DISCORD_USER_ID || userId !== env.DISCORD_USER_ID) return discordPrivate('Only the owner can answer this.');
+  if (!env.GITHUB_TOKEN) return discordPrivate('The Worker has no GITHUB_TOKEN: the answer was not saved.');
+  const customId = interaction.data?.custom_id || '';
+
+  // pulsante "Answer in words": apre la casella di testo
+  let match = /^dec-testo:(\d+)$/.exec(customId);
+  if (interaction.type === 3 && match)
+    return discordJson({
+      type: 9,
+      data: {
+        custom_id: `dec-modal:${match[1]}`,
+        title: `Answer for issue #${match[1]}`,
+        components: [
+          {
+            type: 1,
+            components: [
+              {
+                type: 4,
+                custom_id: 'testo',
+                style: 2,
+                label: 'What should the sync do?',
+                required: true,
+                max_length: DECISION_ANSWER_MAX,
+              },
+            ],
+          },
+        ],
+      },
+    });
+
+  let issue;
+  let comment;
+  let line;
+  match = /^dec:(\d+):([a-z0-9_-]{1,40})$/.exec(customId);
+  if (interaction.type === 3 && match) {
+    const button = (interaction.message?.components || [])
+      .flatMap((row) => row.components || [])
+      .find((b) => b.custom_id === customId);
+    const label = clean(button?.label || match[2], 80);
+    issue = match[1];
+    comment = `**Decisione da Discord:** ${noPing(label)} (\`${match[2]}\`)\n\n<!-- decisione-scelta: ${match[2]} -->`;
+    line = `✅ **Choice:** ${noPing(label)}`;
+  }
+  match = /^dec-modal:(\d+)$/.exec(customId);
+  if (interaction.type === 5 && match) {
+    const text = clean(modalValue(interaction.data?.components, 'testo'), DECISION_ANSWER_MAX);
+    if (!text) return discordPrivate('The answer is empty.');
+    issue = match[1];
+    comment = `**Risposta da Discord:**\n\n${noPing(text)
+      .split('\n')
+      .map((l) => `> ${l}`)
+      .join('\n')}\n\n<!-- decisione-scelta: testo -->`;
+    line = `✅ **Answer:** ${noPing(text).replace(/\s+/g, ' ').slice(0, 300)}${text.length > 300 ? '…' : ''}`;
+  }
+  if (!issue) return discordPrivate('Unknown button.');
+  try {
+    await commentIssue(env, issue, comment);
+  } catch (e) {
+    return discordPrivate(`Could not write on the issue (${String(e?.message || e)}): try again or answer on GitHub.`);
+  }
+  return decidedMessage(interaction.message, line);
 }
