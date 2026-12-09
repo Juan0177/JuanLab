@@ -35,6 +35,26 @@ Protezioni: accetta solo richieste da `ALLOWED_ORIGINS`, al massimo 5 invii all'
 
 Con uno solo dei due secret il feedback va solo lì (solo Discord, o solo la issue). Senza nessuno dei due il Worker risponde 503 e il sito dice che l'invio non è riuscito. Le chiavi non vanno mai messe nel codice né nel repository: solo come secret su Cloudflare.
 
+## Decisioni del sync di Stellar (bot di Discord)
+
+Il sync programmato di Juan-optimizer, quando trova una scelta che non può fare da solo, apre una issue con l'etichetta `decisione`. Il workflow `juanlab-decisions.yml` di Juan-optimizer la manda su Discord con il bot, ti tagga e mette un pulsante per ogni opzione più **Answer in words**. I clic arrivano a `POST /discord/interactions` di questo Worker, che:
+
+- controlla la firma di Discord (Ed25519, con la Public Key dell'applicazione) e che a cliccare sia tu (`DISCORD_USER_ID`);
+- scrive la scelta (o il testo) come **commento nella issue**, con lo stesso `GITHUB_TOKEN` del feedback;
+- aggiorna il messaggio su Discord con la scelta e toglie i pulsanti.
+
+Il sync programmato legge il commento al giro successivo e porta a termine la PR.
+
+### Configurarlo (una volta)
+
+1. Su Cloudflare, Worker `juanlab-enka` → **Settings** → **Variables and Secrets** → **Add**, tipo **Text**:
+   - `DISCORD_PUBLIC_KEY` = la **Public Key** dell'applicazione (Discord Developer Portal → la tua applicazione → General Information);
+   - `DISCORD_USER_ID` = il tuo ID utente di Discord.
+
+   Serve anche il secret `GITHUB_TOKEN` del feedback (Issues: Read and write su `Juan0177/Juan-optimizer`).
+2. **Edit code**: incolla il nuovo `worker.js` e premi **Deploy**.
+3. Nel Developer Portal, General Information → **Interactions Endpoint URL** = `https://juanlab-enka.<account>.workers.dev/discord/interactions` → **Save Changes** (Discord prova subito l'indirizzo: se la Public Key non è giusta, non lo salva).
+
 ## Come pubblicarlo (gratis)
 
 1. Accedi a [dash.cloudflare.com](https://dash.cloudflare.com) (serve un account Cloudflare, il piano gratuito basta).
