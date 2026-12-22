@@ -1,5 +1,5 @@
 {
-  "period": "Periodo beta (date live non ancora annunciate): 2026-12-01 ~ 2026-12-31",
+  "period": "Periodo live: 2026-12-01 ~ 2026-12-31",
   "fixed_buff": "I personaggi di apertura avranno PS max, ATT e DIF aumentano del 20%.",
   "mechanics": {
     "recommended_elements": [
@@ -16,9 +16,9 @@
       { "name": "Illuga", "image": "assets/img/characters/UI_AvatarIcon_Illuga.webp" }
     ],
     "guest_stars": [
-      { "name": "Jean", "image": "assets/img/characters/UI_AvatarIcon_Qin.webp" },
-      { "name": "Yae Miko", "image": "assets/img/characters/UI_AvatarIcon_Yae.webp" },
-      { "name": "Emilie", "image": "assets/img/characters/UI_AvatarIcon_Emilie.webp" },
+      { "name": "Chasca", "image": "assets/img/characters/UI_AvatarIcon_Chasca.webp" },
+      { "name": "Varesa", "image": "assets/img/characters/UI_AvatarIcon_Varesa.webp" },
+      { "name": "Kinich", "image": "assets/img/characters/UI_AvatarIcon_Kinich.webp" },
       { "name": "Iansan", "image": "assets/img/characters/UI_AvatarIcon_Iansan.webp" }
     ],
     "season_effect_text": "After the above characters join your party, Max HP, ATK, and DEF are increased by 20%."

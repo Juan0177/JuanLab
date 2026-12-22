@@ -1865,5 +1865,35 @@
     "image_path": "assets/img/enemies/UI_MonsterIcon_Oprichnik_Male_Strong_LanceArquebus_Rodya.webp",
     "name": "Battle-Hardened Fireblade Shock Trooper",
     "info": [""] 
+  },
+  {
+    "image_path": "assets/img/enemies/UI_MonsterIcon_Leshy_Mature_Disaster.webp",
+    "name": "Battle-Hardened Elder Blighttree",
+    "info": [""] 
+  },
+  {
+    "image_path": "assets/img/enemies/UI_MonsterIcon_Mandragora_Elite.webp",
+    "name": "Hexadecatonic Battle-Hardened Mandragora",
+    "info": [""] 
+  },
+  {
+    "image_path": "assets/img/enemies/UI_MonsterIcon_Volkodlak_Arctichare_02.webp",
+    "name": "Battle-Hardened Beast Host: Long-Eared Striker",
+    "info": [""] 
+  },
+  {
+    "image_path": "assets/img/enemies/UI_MonsterIcon_Volkodlak_Sheepdog_02.webp",
+    "name": "Battle-Hardened Beast Host: Leomastiff Guard",
+    "info": [""] 
+  },
+  {
+    "image_path": "assets/img/enemies/UI_MonsterIcon_Volkodlak_Beaver_02.webp",
+    "name": "Battle-Hardened Beast Host: Channel Contact",
+    "info": [""] 
+  },
+  {
+    "image_path": "assets/img/enemies/UI_MonsterIcon_Chimera_Starlutra.webp",
+    "name": "Chimeric Shellspinner",
+    "info": [""] 
   }
 ]

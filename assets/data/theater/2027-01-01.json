@@ -1,0 +1,274 @@
+{
+  "period": "Periodo beta (date live non ancora annunciate): 2027-01-01 ~ 2027-01-31",
+  "fixed_buff": "I personaggi di apertura avranno PS max, ATT e DIF aumentano del 20%.",
+  "mechanics": {
+    "recommended_elements": [
+      { "name": "Electro", "icon": "assets/img/elements/Electro.webp" },
+      { "name": "Cryo", "icon": "assets/img/elements/Cryo.webp" },
+      { "name": "Anemo", "icon": "assets/img/elements/Anemo.webp" }
+    ],
+    "opening_characters": [
+      { "name": "Yae Miko", "image": "assets/img/characters/UI_AvatarIcon_Yae.webp" },
+      { "name": "Beidou", "image": "assets/img/characters/UI_AvatarIcon_Beidou.webp" },
+      { "name": "Sandrone", "image": "assets/img/characters/UI_AvatarIcon_MarionetteNew.webp" },
+      { "name": "Charlotte", "image": "assets/img/characters/UI_AvatarIcon_Charlotte.webp" },
+      { "name": "Yumemizuki Mizuki", "image": "assets/img/characters/UI_AvatarIcon_Mizuki.webp" },
+      { "name": "Jahoda", "image": "assets/img/characters/UI_AvatarIcon_Jahoda.webp" }
+    ],
+    "guest_stars": [
+      { "name": "Nicole", "image": "assets/img/characters/UI_AvatarIcon_Nicole.webp" },
+      { "name": "Durin", "image": "assets/img/characters/UI_AvatarIcon_Durin.webp" },
+      { "name": "Xilonen", "image": "assets/img/characters/UI_AvatarIcon_Xilonen.webp" },
+      { "name": "Aino", "image": "assets/img/characters/UI_AvatarIcon_Aino.webp" }
+    ],
+    "season_effect_text": "After the above characters join your party, Max HP, ATK, and DEF are increased by 20%."
+  },
+  "selected_mode": "lunar",
+  "strategies": [],
+  "modes": {
+    "lunar": {
+      "conditions": {
+        "level": 100,
+        "rooms": 12,
+        "opening_characters": 6,
+        "characters_available": 28,
+        "characters_with_bonus": 32,
+        "min_level": 70,
+        "boss_acts": 10
+      },
+      "stages": [
+        {
+          "enemy_id": "Fungus_Raptor",
+          "instructions": [
+            "Act 3 · Jadeplume Terrorshroom",
+            "An evolved Fungus.",
+            "When it is hit by Electro attacks and Catalyze reactions, it will accumulate Activation.",
+            "When it is hit by Pyro attacks, it will lose Activation progress.",
+            "When it accumulates sufficient Activation, it will enter an Activated state.",
+            "An activated Jadeplume Terrorshroom will unleash more fearsome attacks until it becomes exhausted.",
+            "When it is not Activated, the Jadeplume Terrorshroom can be put into a Burning state via the use of Pyro, which will cause it to become Scorched.",
+            "It will then spread spores around to create Fungi in an attempt to escape this status."
+          ]
+        },
+        {
+          "enemy_id": "Chimera_Manticore",
+          "instructions": [
+            "Act 6 · Chimeric Winged Lion",
+            "The Chimeric Winged Lion will alternate between two enhanced states: \"Thundercall\" and \"Galeforce.\" While in the Thundercall state, breaking its Electro Ward will weaken it.",
+            "Additionally, Stellar Glimmer reactions can disrupt its attempts to spread its thunder blades.",
+            "While in the Galeforce state, it will attempt to absorb any Anemo Orbs that are on the field to charge its attack.",
+            "Destroy the orbs or use Stellar Glimmer reactions to stop it from charging and weaken it."
+          ]
+        },
+        {
+          "enemy_id": "Volkodlak_Whale",
+          "instructions": [
+            "Act 8 · Wavebinder",
+            "A monstrously strong beast.",
+            "At intervals, it drinks a hot beverage to build up its Courage.",
+            "Once its Courage is full, it enters the Valiant state, causing its attacks to become more ferocious and greatly increasing all Elemental RES and Physical RES.",
+            "While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
+            "Taking Electro DMG or Electro DMG considered as DMG from the corresponding Stellar Glimmer reaction reduces its accumulated Courage, or causes it to exit the Valiant state more quickly.",
+            "Additionally, Stellar Glimmer reactions also seem to interfere with its attempts to drink hot beverages..."
+          ]
+        },
+        {
+          "enemy_id": "Apparatus_Perpetual",
+          "instructions": [
+            "Act 10 · Perpetual Mechanical Array",
+            "A mysterious ruin machine that can reconfigure itself into various forms.",
+            "In battle, the Perpetual Mechanical Array will enter the Absolute Defense state, in which it splits and summons several different kinds of Ruin Sentinels.",
+            "After defeating the enhanced Ruin Sentinels, Absolute Defense state will be removed and it will enter a weakened state."
+          ]
+        },
+        {
+          "enemy_id": "Eremite_Male_Strong_Katar",
+          "instructions": [
+            "Extra Act 1 · Keep Fighting",
+            "Keep fighting until the countdown ends.",
+            "End the stage with at least one character left standing to successfully complete the challenge.",
+            "Each opponent you defeat will take time off the countdown.",
+            "Once the challenge begins, Electro Bursts will periodically be set off, dealing Electro DMG to your active character."
+          ]
+        },
+        {
+          "enemy_id": "Konungmathr",
+          "instructions": [
+            "Extra Act 2 · Keep Fighting",
+            "Keep fighting until the countdown ends.",
+            "End the stage with at least one character left standing to successfully complete the challenge.",
+            "Each opponent you defeat will take time off the countdown.",
+            "Cryo Bursts will periodically be set off, dealing Cryo DMG to your active character."
+          ]
+        }
+      ]
+    },
+    "visionary": {
+      "conditions": {
+        "level": 100,
+        "rooms": 10,
+        "opening_characters": 6,
+        "characters_available": 22,
+        "characters_with_bonus": 26,
+        "min_level": 70,
+        "boss_acts": 10
+      },
+      "stages": [
+        {
+          "enemy_id": "Fungus_Raptor",
+          "instructions": [
+            "Act 3 · Jadeplume Terrorshroom",
+            "An evolved Fungus.",
+            "When it is hit by Electro attacks and Catalyze reactions, it will accumulate Activation.",
+            "When it is hit by Pyro attacks, it will lose Activation progress.",
+            "When it accumulates sufficient Activation, it will enter an Activated state.",
+            "An activated Jadeplume Terrorshroom will unleash more fearsome attacks until it becomes exhausted.",
+            "When it is not Activated, the Jadeplume Terrorshroom can be put into a Burning state via the use of Pyro, which will cause it to become Scorched.",
+            "It will then spread spores around to create Fungi in an attempt to escape this status."
+          ]
+        },
+        {
+          "enemy_id": "Chimera_Manticore",
+          "instructions": [
+            "Act 6 · Chimeric Winged Lion",
+            "The Chimeric Winged Lion will alternate between two enhanced states: \"Thundercall\" and \"Galeforce.\" While in the Thundercall state, breaking its Electro Ward will weaken it.",
+            "Additionally, Stellar Glimmer reactions can disrupt its attempts to spread its thunder blades.",
+            "While in the Galeforce state, it will attempt to absorb any Anemo Orbs that are on the field to charge its attack.",
+            "Destroy the orbs or use Stellar Glimmer reactions to stop it from charging and weaken it."
+          ]
+        },
+        {
+          "enemy_id": "Volkodlak_Whale",
+          "instructions": [
+            "Act 8 · Wavebinder",
+            "A monstrously strong beast.",
+            "At intervals, it drinks a hot beverage to build up its Courage.",
+            "Once its Courage is full, it enters the Valiant state, causing its attacks to become more ferocious and greatly increasing all Elemental RES and Physical RES.",
+            "While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
+            "Taking Electro DMG or Electro DMG considered as DMG from the corresponding Stellar Glimmer reaction reduces its accumulated Courage, or causes it to exit the Valiant state more quickly.",
+            "Additionally, Stellar Glimmer reactions also seem to interfere with its attempts to drink hot beverages..."
+          ]
+        },
+        {
+          "enemy_id": "Apparatus_Perpetual",
+          "instructions": [
+            "Act 10 · Perpetual Mechanical Array",
+            "A mysterious ruin machine that can reconfigure itself into various forms.",
+            "In battle, the Perpetual Mechanical Array will enter the Absolute Defense state, in which it splits and summons several different kinds of Ruin Sentinels.",
+            "After defeating the enhanced Ruin Sentinels, Absolute Defense state will be removed and it will enter a weakened state."
+          ]
+        }
+      ]
+    },
+    "hard": {
+      "conditions": {
+        "level": 95,
+        "rooms": 8,
+        "opening_characters": 6,
+        "characters_available": 16,
+        "characters_with_bonus": 20,
+        "min_level": 70,
+        "boss_acts": 8
+      },
+      "stages": [
+        {
+          "enemy_id": "Fungus_Raptor",
+          "instructions": [
+            "Act 3 · Jadeplume Terrorshroom",
+            "An evolved Fungus.",
+            "When it is hit by Electro attacks and Catalyze reactions, it will accumulate Activation.",
+            "When it is hit by Pyro attacks, it will lose Activation progress.",
+            "When it accumulates sufficient Activation, it will enter an Activated state.",
+            "An activated Jadeplume Terrorshroom will unleash more fearsome attacks until it becomes exhausted.",
+            "When it is not Activated, the Jadeplume Terrorshroom can be put into a Burning state via the use of Pyro, which will cause it to become Scorched.",
+            "It will then spread spores around to create Fungi in an attempt to escape this status."
+          ]
+        },
+        {
+          "enemy_id": "Chimera_Manticore",
+          "instructions": [
+            "Act 6 · Chimeric Winged Lion",
+            "The Chimeric Winged Lion will alternate between two enhanced states: \"Thundercall\" and \"Galeforce.\" While in the Thundercall state, breaking its Electro Ward will weaken it.",
+            "Additionally, Stellar Glimmer reactions can disrupt its attempts to spread its thunder blades.",
+            "While in the Galeforce state, it will attempt to absorb any Anemo Orbs that are on the field to charge its attack.",
+            "Destroy the orbs or use Stellar Glimmer reactions to stop it from charging and weaken it."
+          ]
+        },
+        {
+          "enemy_id": "Volkodlak_Whale",
+          "instructions": [
+            "Act 8 · Wavebinder",
+            "A monstrously strong beast.",
+            "At intervals, it drinks a hot beverage to build up its Courage.",
+            "Once its Courage is full, it enters the Valiant state, causing its attacks to become more ferocious and greatly increasing all Elemental RES and Physical RES.",
+            "While in this state, its Courage will be continuously consumed, and it will exit the state once its Courage is depleted.",
+            "Taking Electro DMG or Electro DMG considered as DMG from the corresponding Stellar Glimmer reaction reduces its accumulated Courage, or causes it to exit the Valiant state more quickly.",
+            "Additionally, Stellar Glimmer reactions also seem to interfere with its attempts to drink hot beverages..."
+          ]
+        }
+      ]
+    },
+    "normal": {
+      "conditions": {
+        "level": 90,
+        "rooms": 6,
+        "opening_characters": 6,
+        "characters_available": 12,
+        "characters_with_bonus": 14,
+        "min_level": 60,
+        "boss_acts": 6
+      },
+      "stages": [
+        {
+          "enemy_id": "Fungus_Raptor",
+          "instructions": [
+            "Act 3 · Jadeplume Terrorshroom",
+            "An evolved Fungus.",
+            "When it is hit by Electro attacks and Catalyze reactions, it will accumulate Activation.",
+            "When it is hit by Pyro attacks, it will lose Activation progress.",
+            "When it accumulates sufficient Activation, it will enter an Activated state.",
+            "An activated Jadeplume Terrorshroom will unleash more fearsome attacks until it becomes exhausted.",
+            "When it is not Activated, the Jadeplume Terrorshroom can be put into a Burning state via the use of Pyro, which will cause it to become Scorched.",
+            "It will then spread spores around to create Fungi in an attempt to escape this status."
+          ]
+        },
+        {
+          "enemy_id": "Chimera_Manticore",
+          "instructions": [
+            "Act 6 · Chimeric Winged Lion",
+            "The Chimeric Winged Lion will alternate between two enhanced states: \"Thundercall\" and \"Galeforce.\" While in the Thundercall state, breaking its Electro Ward will weaken it.",
+            "Additionally, Stellar Glimmer reactions can disrupt its attempts to spread its thunder blades.",
+            "While in the Galeforce state, it will attempt to absorb any Anemo Orbs that are on the field to charge its attack.",
+            "Destroy the orbs or use Stellar Glimmer reactions to stop it from charging and weaken it."
+          ]
+        }
+      ]
+    },
+    "easy": {
+      "conditions": {
+        "level": 80,
+        "rooms": 3,
+        "opening_characters": 6,
+        "characters_available": 8,
+        "characters_with_bonus": 10,
+        "min_level": 60,
+        "boss_acts": 3
+      },
+      "stages": [
+        {
+          "enemy_id": "Fungus_Raptor",
+          "instructions": [
+            "Act 3 · Jadeplume Terrorshroom",
+            "An evolved Fungus.",
+            "When it is hit by Electro attacks and Catalyze reactions, it will accumulate Activation.",
+            "When it is hit by Pyro attacks, it will lose Activation progress.",
+            "When it accumulates sufficient Activation, it will enter an Activated state.",
+            "An activated Jadeplume Terrorshroom will unleash more fearsome attacks until it becomes exhausted.",
+            "When it is not Activated, the Jadeplume Terrorshroom can be put into a Burning state via the use of Pyro, which will cause it to become Scorched.",
+            "It will then spread spores around to create Fungi in an attempt to escape this status."
+          ]
+        }
+      ]
+    }
+  }
+}
