@@ -231,6 +231,11 @@
   // ── Loop ─────────────────────────────────────────────────────────────
 
   function draw() {
+    // col tema Minimal OLED il cielo stellato è nascosto: niente disegno, si ricontrolla ogni tanto
+    if (getComputedStyle(canvas).display === 'none') {
+      setTimeout(() => requestAnimationFrame(draw), 500);
+      return;
+    }
     ctx.clearRect(0, 0, W, H);
 
     // stelle statiche

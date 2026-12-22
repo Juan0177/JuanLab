@@ -92,3 +92,135 @@ html[data-palette="stellar"] {
 @media print {
   .jl-palette { display: none; }
 }
+
+/* ── Minimal OLED (predefinito) ─────────────────────────────────────────────
+   Nero puro, superfici quasi nere separate da bordi sottili, un solo accento tenue.
+   Niente cielo stellato, sfumature, ombre e bagliori; i titoli usano il font del testo. */
+html[data-palette="oled"] {
+  --mn-bg: #000000;
+  --mn-surface: #0a0a0b;
+  --mn-surface-2: #121214;
+  --mn-line: rgba(255, 255, 255, 0.09);
+  --mn-line-strong: rgba(255, 255, 255, 0.18);
+  --mn-text: #e8e8ea;
+  --mn-muted: #9a9ca3;
+  --mn-accent: #8ab4f8;
+  --mn-accent-hover: #aecbfa;
+  --mn-on-accent: #000000;
+  --jl-bg: var(--mn-bg);
+  --jl-panel-rgb: 10 10 11;
+  --pico-color: var(--mn-text);
+  --pico-muted-color: var(--mn-muted);
+  --pico-muted-border-color: var(--mn-line);
+  --pico-h1-color: var(--mn-text);
+  --pico-h2-color: var(--mn-text);
+  --pico-h3-color: var(--mn-text);
+  --pico-primary: var(--mn-accent);
+  --pico-primary-hover: var(--mn-accent-hover);
+  --pico-primary-underline: rgba(138, 180, 248, 0.4);
+  --pico-primary-hover-underline: var(--mn-accent-hover);
+  --pico-primary-background: var(--mn-accent);
+  --pico-primary-hover-background: var(--mn-accent-hover);
+  --pico-primary-border: var(--mn-accent);
+  --pico-primary-hover-border: var(--mn-accent-hover);
+  --pico-primary-inverse: var(--mn-on-accent);
+  --pico-form-element-background-color: var(--mn-surface);
+  --pico-form-element-border-color: var(--mn-line-strong);
+  --guide-bg: var(--mn-bg);
+  --guide-panel: var(--mn-surface);
+  --guide-panel-soft: var(--mn-surface-2);
+  --guide-gold: var(--mn-accent);
+  --guide-sky: var(--mn-accent);
+  --guide-text: var(--mn-text);
+  --guide-muted: var(--mn-muted);
+}
+html[data-palette="oled"],
+html[data-palette="oled"] body { background: var(--mn-bg) !important; }
+html[data-palette="oled"] #stars { display: none !important; }
+html[data-palette="oled"] *,
+html[data-palette="oled"] *::before,
+html[data-palette="oled"] *::after {
+  box-shadow: none !important;
+  text-shadow: none !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+html[data-palette="oled"] .hero-title,
+html[data-palette="oled"] .hero-title-main,
+html[data-palette="oled"] .guide-title,
+html[data-palette="oled"] h1,
+html[data-palette="oled"] h2,
+html[data-palette="oled"] h3 {
+  font-family: inherit !important;
+  letter-spacing: -0.01em;
+}
+/* superfici: piatte, bordo sottile */
+html[data-palette="oled"] article,
+html[data-palette="oled"] .readme-panel,
+html[data-palette="oled"] .pg-card,
+html[data-palette="oled"] .archive-card,
+html[data-palette="oled"] .current-pg-card,
+html[data-palette="oled"] .stygian-summary,
+html[data-palette="oled"] .stygian-team-builder,
+html[data-palette="oled"] .stygian-mechanic {
+  background: var(--mn-surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--mn-line) !important;
+  border-radius: 8px !important;
+}
+html[data-palette="oled"] .card-1,
+html[data-palette="oled"] .card-2,
+html[data-palette="oled"] .card-3 { background-image: none !important; }
+/* pulsanti */
+html[data-palette="oled"] button,
+html[data-palette="oled"] [role="button"],
+html[data-palette="oled"] .pg-btn,
+html[data-palette="oled"] .pg-tab,
+html[data-palette="oled"] .pg-tabs,
+html[data-palette="oled"] input,
+html[data-palette="oled"] select { border-radius: 6px !important; }
+html[data-palette="oled"] .outline,
+html[data-palette="oled"] .pg-btn {
+  background: transparent !important;
+  border: 1px solid var(--mn-line-strong) !important;
+  color: var(--mn-text) !important;
+}
+html[data-palette="oled"] .outline:hover,
+html[data-palette="oled"] .pg-btn:hover {
+  border-color: var(--mn-accent) !important;
+  color: var(--mn-accent) !important;
+  transform: none !important;
+}
+/* scelta attiva e pulsante principale: accento pieno, niente oro né sfumature */
+html[data-palette="oled"] [aria-current="true"],
+html[data-palette="oled"] button[aria-current],
+html[data-palette="oled"] [aria-selected="true"],
+html[data-palette="oled"] [aria-pressed="true"],
+html[data-palette="oled"] .is-active,
+html[data-palette="oled"] .pg-btn.primary,
+html[data-palette="oled"] .hero-actions .discord-btn {
+  background: var(--mn-accent) !important;
+  border-color: var(--mn-accent) !important;
+  color: var(--mn-on-accent) !important;
+}
+html[data-palette="oled"] .pg-tabs { background: var(--mn-surface) !important; border: 1px solid var(--mn-line) !important; }
+html[data-palette="oled"] .pg-av,
+html[data-palette="oled"] .pg-av-main { border-color: var(--mn-line-strong) !important; }
+html[data-palette="oled"] .pg-kicker,
+html[data-palette="oled"] .current-pg-kicker,
+html[data-palette="oled"] .archive-card-kicker { color: var(--mn-muted) !important; }
+html[data-palette="oled"] .stygian-boss-figure { background: var(--mn-surface-2) !important; }
+html[data-palette="oled"] .stygian-boss-figure::after { display: none !important; }
+html[data-palette="oled"] .jl-palette { border-radius: 6px; background: var(--mn-surface); }
+/* intestazioni di Tools, guide e build: piatte; link «indietro» col font del testo */
+html[data-palette="oled"] .guide-top,
+html[data-palette="oled"] .guide-art,
+html[data-palette="oled"] .bg-hero {
+  background: var(--mn-surface) !important;
+  border: 1px solid var(--mn-line) !important;
+  border-radius: 8px !important;
+}
+html[data-palette="oled"] .guide-header a:first-child {
+  font-family: inherit !important;
+  letter-spacing: 0 !important;
+}
