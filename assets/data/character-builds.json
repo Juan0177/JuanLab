@@ -1,6 +1,6 @@
 {
- "aggiornato": "2026-11-16",
- "versione": "7.2",
+ "aggiornato": "2026-12-22",
+ "versione": "7.3",
  "fonti": "KeqingMains (keqingmains.com) e almeno un’altra guida per personaggio (genshin.gg, Game8, Icy Veins, genshin-builds.com)",
  "personaggi": [
   {
@@ -233,6 +233,45 @@
    "fonti": [
     "https://keqingmains.com/q/amber-quickguide/",
     "https://genshin.gg/characters/amber/"
+   ],
+   "affidabilita": "media"
+  },
+  {
+   "id": "UI_AvatarIcon_Anastasya",
+   "en": "Anastasya",
+   "ruoli": [
+    "dps",
+    "subdps"
+   ],
+   "scala": "atk",
+   "crit": true,
+   "sabbie": [
+    "atkp",
+    "er"
+   ],
+   "calice": [
+    "atkp"
+   ],
+   "corona": [
+    "cr",
+    "cd"
+   ],
+   "secondarie": [
+    "cr",
+    "cd",
+    "atkp",
+    "er",
+    "em"
+   ],
+   "ricarica": [
+    100,
+    120
+   ],
+   "maestria": null,
+   "note": "La Tsaritsa. Nessuna guida KQM: il suo danno è quasi tutto Stellar-Conduct (reazione), quindi Calice ATT% e non DAN Cryo. Con Avvento epocale bastano 40-50% di Tasso di CRIT in schermata (il set dà fino a +40% sui DAN da Barlume astrale); con altri set 70-80%. Obiettivi delle guide: 2000-3000 di ATT e 220% o più di DAN CRIT.",
+   "fonti": [
+    "https://genshin-builds.com/en/character/anastasya",
+    "https://genshin.gg/characters/anastasya/"
    ],
    "affidabilita": "media"
   },
@@ -918,6 +957,45 @@
     "https://genshin.gg/characters/dahlia/"
    ],
    "affidabilita": "alta"
+  },
+  {
+   "id": "UI_AvatarIcon_Danica",
+   "en": "Danica",
+   "ruoli": [
+    "dps",
+    "subdps"
+   ],
+   "scala": "atk",
+   "crit": true,
+   "sabbie": [
+    "atkp"
+   ],
+   "calice": [
+    "atkp",
+    "em"
+   ],
+   "corona": [
+    "cr",
+    "cd"
+   ],
+   "secondarie": [
+    "cr",
+    "cd",
+    "atkp",
+    "er",
+    "em"
+   ],
+   "ricarica": [
+    110,
+    130
+   ],
+   "maestria": null,
+   "note": "Nessuna guida KQM e una sola guida esterna completa: affidabilità bassa. Danno Stellar-Conduct: ATT% in Sabbie e Calice (o Maestria elementale in Calice). Da DPS in campo ATT e CRIT; da Sub-DPS fuori campo ATT e Ricarica. Nei calcoli della community con Disincanto nell'ombra profonda le basta circa il 112% di Ricarica.",
+   "fonti": [
+    "https://genshin-builds.com/en/character/danica",
+    "https://juan0177.github.io/Juan-optimizer/danica-optimizer/"
+   ],
+   "affidabilita": "bassa"
   },
   {
    "id": "UI_AvatarIcon_Dehya",
