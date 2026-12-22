@@ -69,7 +69,15 @@
   let activeIdx = matchingIndexes.find(({ entry }) => entry.type !== 'test')?.index
     ?? matchingIndexes[0]?.index
     ?? -1;
-  if (activeIdx < 0) activeIdx = 0;
+  // nessun periodo in corso (es. tra due versioni): il prossimo che inizia, altrimenti l'ultimo
+  const activeLive = activeIdx >= 0;
+  if (activeIdx < 0) {
+    const next = stygianIndex
+      .map((entry, index) => ({ index, from: new Date(entry.from) }))
+      .filter(({ from }) => from > today)
+      .sort((a, b) => a.from - b.from)[0];
+    activeIdx = next ? next.index : stygianIndex.length - 1;
+  }
 
   let currentPeriodIdx = activeIdx;
   let currentDifficultyKey = '';
@@ -539,13 +547,13 @@
       toggleEl.querySelectorAll('button[data-idx]').forEach((button) => button.removeAttribute('aria-current'));
       btn.setAttribute('aria-current', 'true');
       render(idx);
-      startCountdown(stygianIndex[idx], idx === activeIdx);
+      startCountdown(stygianIndex[idx], idx === activeIdx && activeLive);
     });
     toggleEl.insertBefore(btn, document.getElementById('btn-download'));
   });
 
   render(activeIdx);
-  startCountdown(stygianIndex[activeIdx], true);
+  startCountdown(stygianIndex[activeIdx], activeLive);
 
   document.getElementById('btn-download')?.addEventListener('click', async () => {
     const btn = document.getElementById('btn-download');

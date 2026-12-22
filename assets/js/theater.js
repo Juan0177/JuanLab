@@ -53,7 +53,15 @@
   let activeIdx = matchingIndexes.find(({ entry }) => entry.type !== 'test')?.index
     ?? matchingIndexes[0]?.index
     ?? -1;
-  if (activeIdx < 0) activeIdx = 0;
+  // nessun periodo in corso (es. tra due versioni): il prossimo che inizia, altrimenti l'ultimo
+  const activeLive = activeIdx >= 0;
+  if (activeIdx < 0) {
+    const next = theaterIndex
+      .map((entry, index) => ({ index, from: new Date(entry.from) }))
+      .filter(({ from }) => from > today)
+      .sort((a, b) => a.from - b.from)[0];
+    activeIdx = next ? next.index : theaterIndex.length - 1;
+  }
 
   const modeConfig = {
     lunar: { title: 'Modalita Lunare', activeSlots: 6 },
@@ -360,13 +368,13 @@
       toggleEl.querySelectorAll('button[data-idx]').forEach((b) => b.removeAttribute('aria-current'));
       btn.setAttribute('aria-current', 'true');
       render(i);
-      startCountdown(theaterIndex[i], i === activeIdx);
+      startCountdown(theaterIndex[i], i === activeIdx && activeLive);
     });
     toggleEl.insertBefore(btn, document.getElementById('btn-download'));
   });
 
   render(activeIdx);
-  startCountdown(theaterIndex[activeIdx], true);
+  startCountdown(theaterIndex[activeIdx], activeLive);
 
   document.getElementById('btn-download')?.addEventListener('click', async () => {
     const btn = document.getElementById('btn-download');
