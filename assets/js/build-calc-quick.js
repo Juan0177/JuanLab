@@ -595,6 +595,12 @@
       if (state.pcs === 4 && s1.c4) {
         let v = s1.c4;
         if (s1.freeze4) v = state.style === 'freeze' ? s1.freeze4 : state.char.el === 'Cryo' ? s1.c4 : 0;
+        // set che danno il Tasso di CRIT solo a un elemento (es. Avvento epocale: Cryo), di più con lo stile Stellare
+        if (s1.stellar4 && state.style === 'stellar') v = s1.stellar4;
+        if (s1.el4 && state.char.el !== s1.el4) {
+          notes.push(`Il 4pz di <b>${esc(s1.n)}</b> aumenta solo il Tasso di CRIT dei DAN ${esc(s1.el4)}.`);
+          v = 0;
+        }
         if (s1.style4 && s1.style4 !== state.style) {
           notes.push(`Il 4pz di <b>${esc(s1.n)}</b> si attiva solo con lo stile ${s1.style4 === 'lunar' ? 'Lunare' : 'Stellare'}.`);
           v = 0;
