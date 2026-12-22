@@ -649,7 +649,8 @@
       const crVsCd = `un roll di Tasso rende pi&ugrave; di uno di DAN da CRIT (+${fmt(crGain * 100)}% contro +${fmt(cdGain * 100)}%)`;
       // Riquadri 3 e 4: giudizio, cosa fare e da dove arrivano Tasso e DAN
       // Rapporto Tasso : DAN per un DPS: 1:2 e il minimo, 1:3 l'ideale, ma conviene puntarci solo
-      // quando il resto (principali di Sabbie e Calice, Ricarica, Maestria della scheda) e in regola
+      // quando il resto (principali di Sabbie e Calice, Ricarica, Maestria della scheda) e in regola.
+      // Sul sito solo messaggi brevi: la regola non si spiega
       const crCap = Math.min(combatCr, 100);
       const cdMin = 2 * crCap;
       const cdIdeal = 3 * crCap;
@@ -670,11 +671,6 @@
         return out;
       })();
       const restList = restMiss && restMiss.length ? restMiss.join(restMiss.length > 2 ? ', ' : ' e ').replace(/, ([^,]*)$/, ' e $1') : '';
-      const towardIdeal = restList
-        ? `L&rsquo;ideale &egrave; l&rsquo;1:3 (circa ${fmt(cdIdeal, 0)}%), ma prima metti in regola ${restList}.`
-        : restMiss
-          ? `Il resto &egrave; in regola: puoi salire verso l&rsquo;1:3 (circa ${fmt(cdIdeal, 0)}%), l&rsquo;ideale.`
-          : `L&rsquo;ideale &egrave; l&rsquo;1:3 (circa ${fmt(cdIdeal, 0)}%), ma solo dopo aver messo in regola il resto delle statistiche.`;
       const crBetter = crGain > cdGain;
       const critState = combatCr > 100
         ? { cls: 't2', label: `${fmt(combatCr - 100)}% sprecato`, title: 'Per non sprecarlo', how: state.corona === 'cr' ? 'oltre il 100% il Tasso non serve: usa una Corona DAN da CRIT invece che Tasso (&minus;31,1% di Tasso, +62,2% di DAN).' : 'oltre il 100% il Tasso non serve: cerca pezzi con meno Tasso e pi&ugrave; DAN da CRIT nelle secondarie (ogni roll spostato: &minus;3,3% di Tasso, +6,6% di DAN).' }
@@ -682,11 +678,11 @@
           : combatCr < 65 ? { cls: 't2', label: 'un po&rsquo; basso', title: 'Per alzarlo', how: `ogni roll di Tasso nelle secondarie d&agrave; circa +3,3%; ${state.corona === 'cr' ? 'la Corona Tasso c&rsquo;&egrave; gi&agrave;' : 'una Corona Tasso CRIT d&agrave; +31,1%'}.` }
             : { cls: 't4', label: 'buono', title: 'Va bene', how: `&egrave; nell&rsquo;obiettivo, non ti serve altro Tasso per forza.${nextRoll ? ` ${nextRoll}` : ''}` };
       const cdState = CD < cdMin - 10
-        ? { cls: 't2', label: `ti mancano ${fmt(cdMin - CD, 0)}% per l&rsquo;1:2`, title: 'Per alzarlo', how: `per un DPS l&rsquo;1:2 &egrave; il minimo. Ogni roll di DAN da CRIT d&agrave; circa +6,6%; ${state.corona === 'cd' ? 'la Corona DAN c&rsquo;&egrave; gi&agrave;' : 'una Corona DAN da CRIT d&agrave; +62,2%'}; anche un&rsquo;arma con DAN secondario aiuta.` }
-        : CD < cdIdeal - 15 ? { cls: 't4', label: CD < cdMin ? 'circa 1:2' : 'sopra l&rsquo;1:2', title: 'Va bene', how: `hai il minimo per un DPS. ${towardIdeal}` }
-          : CD <= cdIdeal + 0.4 * crCap ? { cls: 't4', label: 'ideale (1:3)', title: 'Va bene', how: `&egrave; il rapporto ideale per un DPS.${crBetter ? ` Da qui ${crVsCd}.` : ''}` }
-            : combatCr < 65 ? { cls: 't2', label: 'alto rispetto al Tasso', title: 'Cosa fare', how: `il DAN c&rsquo;&egrave; gi&agrave;, oltre l&rsquo;1:3: ${crBetter ? `con questo rapporto ${crVsCd}.` : 'alza il Tasso.'}` }
-              : { cls: 't4', label: 'oltre l&rsquo;1:3', title: 'Va bene', how: crBetter ? `ne hai gi&agrave; in abbondanza: con questo rapporto ${crVsCd}.` : 'il Tasso &egrave; gi&agrave; al massimo: tra i CRIT ora conta solo il DAN da CRIT.' };
+        ? { cls: 't2', label: `ti mancano ${fmt(cdMin - CD, 0)}% per l&rsquo;1:2`, title: 'Per alzarlo', how: `ogni roll di DAN da CRIT d&agrave; circa +6,6%; ${state.corona === 'cd' ? 'la Corona DAN c&rsquo;&egrave; gi&agrave;' : 'una Corona DAN da CRIT d&agrave; +62,2%'}; anche un&rsquo;arma con DAN secondario aiuta.` }
+        : CD < cdIdeal - 15 ? { cls: 't4', label: CD < cdMin ? 'circa 1:2' : 'sopra l&rsquo;1:2', title: restList ? 'Prima' : 'Va bene', how: restList ? `sistema ${restList}.` : `prossimo obiettivo 1:3 (circa ${fmt(cdIdeal, 0)}%).` }
+          : CD <= cdIdeal + 0.4 * crCap ? { cls: 't4', label: 'ideale (1:3)', title: 'Va bene', how: crBetter ? `${crVsCd}.` : 'per salire servono roll in entrambi.' }
+            : combatCr < 65 ? { cls: 't2', label: 'alto rispetto al Tasso', title: 'Cosa fare', how: crBetter ? `${crVsCd}.` : 'alza il Tasso.' }
+              : { cls: 't4', label: 'oltre l&rsquo;1:3', title: 'Va bene', how: crBetter ? `${crVsCd}.` : 'il Tasso &egrave; gi&agrave; al massimo: tra i CRIT ora conta solo il DAN da CRIT.' };
       const critRows = [
         ['Base del personaggio', 5, 50],
         ['Ascensione', asc('cr'), asc('cd')],
@@ -736,11 +732,11 @@
       else {
         // "ti serve" solo quando il riquadro del Tasso lo da sotto l'obiettivo (65%)
         const verdict = CD < cdMin - 10
-          ? 'sotto l&rsquo;1:2, il minimo per un DPS: tra i CRIT ti servono pi&ugrave; <b>DAN da CRIT</b>.'
-          : CD < cdIdeal - 15 ? `${CD < cdMin ? 'circa' : 'sopra'} l&rsquo;1:2, il minimo per un DPS. ${towardIdeal}`
-            : CD <= cdIdeal + 0.4 * crCap ? '1:3, l&rsquo;ideale per un DPS.'
-              : combatCr < 65 ? 'oltre l&rsquo;1:3: tra i CRIT ti serve pi&ugrave; <b>Tasso</b>.'
-                : `oltre l&rsquo;1:3: hai gi&agrave; tanto DAN da CRIT e il Tasso (${fmt(combatCr)}%) &egrave; nell&rsquo;obiettivo.`;
+          ? 'sotto l&rsquo;1:2: servono pi&ugrave; <b>DAN da CRIT</b>.'
+          : CD < cdIdeal - 15 ? `${CD < cdMin ? 'circa' : 'sopra'} l&rsquo;1:2.${restList ? ` Prima sistema ${restList}.` : ''}`
+            : CD <= cdIdeal + 0.4 * crCap ? '1:3, ideale.'
+              : combatCr < 65 ? 'oltre l&rsquo;1:3: serve pi&ugrave; <b>Tasso</b>.'
+                : 'oltre l&rsquo;1:3.';
         tips.push(`Rapporto in combattimento 1 : ${fmt(ratio)}: ${verdict}${nextRoll ? ` ${nextRoll}` : ''}`);
       }
       notes.forEach((n) => tips.push(n));
