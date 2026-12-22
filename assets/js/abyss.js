@@ -36,7 +36,15 @@
   let activeIdx = matchingIndexes.find(({ entry }) => entry.type !== 'test')?.index
     ?? matchingIndexes[0]?.index
     ?? -1;
-  if (activeIdx < 0) activeIdx = 0;
+  // nessun periodo in corso (es. tra due versioni): il prossimo che inizia, altrimenti l'ultimo
+  const activeLive = activeIdx >= 0;
+  if (activeIdx < 0) {
+    const next = abyssIndex
+      .map((entry, index) => ({ index, from: new Date(entry.from) }))
+      .filter(({ from }) => from > today)
+      .sort((a, b) => a.from - b.from)[0];
+    activeIdx = next ? next.index : abyssIndex.length - 1;
+  }
 
   // mappa id -> { image_path, name }
   const lookup = {};
@@ -211,7 +219,7 @@
         toggleEl.querySelectorAll('button[data-idx]').forEach(b => b.removeAttribute('aria-current'));
         btn.setAttribute('aria-current', 'true');
         render(abyssData[i], abyssIndex[i]);
-        startCountdown(abyssIndex[i], i === activeIdx);
+        startCountdown(abyssIndex[i], i === activeIdx && activeLive);
       });
       btn.dataset.idx = i;
       toggleEl.insertBefore(btn, document.getElementById('btn-download'));
@@ -219,7 +227,7 @@
   }
 
   render(abyssData[activeIdx], abyssIndex[activeIdx]);
-  startCountdown(abyssIndex[activeIdx], true);
+  startCountdown(abyssIndex[activeIdx], activeLive);
 
   // download
   document.getElementById('btn-download')?.addEventListener('click', async () => {
