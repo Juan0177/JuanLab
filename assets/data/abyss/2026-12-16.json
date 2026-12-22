@@ -1,5 +1,5 @@
 {
-  "period": "16 Dic 2026 – 15 Gen 2027 (beta)",
+  "period": "16 Dic 2026 – 15 Gen 2027",
   "gimmick": "When a character deals Stellar-Conduct or Stellar Swirl DMG on an opponent, they gain 1 stack count, and when the stack count reaches 6, a shockwave is unleashed at the opponent's position, dealing True DMG and consuming all stack counts at the same time. Up to 1 stack count can be gained every 0.1s. A shockwave can be unleashed this way every 6s.",
   "buff_first": "Characters' Stellar Glimmer reaction DMG increased by 75%.",
   "buff_second": "Anemo DMG dealt by the active character is increased by 75%.",

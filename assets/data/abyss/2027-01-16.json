@@ -1,0 +1,104 @@
+{
+  "period": "16 Gen – 15 Feb 2027 (beta)",
+  "gimmick": "While the active character is protected by a Shield, when they deal DMG to opponents, their attacks will unleash a shockwave at the opponent's position that deals True DMG. This can trigger once every 3s.",
+  "buff_first": "Characters' Superconduct DMG increased by 200% and Stellar-Conduct DMG increased by 75%.",
+  "buff_second": "For 4s after the active character triggers a Swirl reaction, they gain a 75% bonus to the corresponding Elemental DMG based on the Elemental Types involved in the reaction. This effect cannot trigger again while active.",
+  "slots": [
+    {
+      "slot": 1,
+      "label": "Piano 12-1 Prima Metà",
+      "enemies": [
+        {
+          "id": "Leshy_Mature_Disaster",
+          "level": 95,
+          "hp": 4699822,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "slot": 2,
+      "label": "Piano 12-1 Seconda Metà",
+      "enemies": [
+        {
+          "id": "Mandragora_Elite",
+          "level": 95,
+          "hp": 3728784,
+          "quantity": 1
+        },
+        {
+          "id": "Aplysia_Mature",
+          "level": 95,
+          "hp": 561044,
+          "quantity": 9
+        }
+      ]
+    },
+    {
+      "slot": 3,
+      "label": "Piano 12-2 Prima Metà",
+      "enemies": [
+        {
+          "id": "Volkodlak_Arctichare_02",
+          "level": 98,
+          "hp": 3374396,
+          "quantity": 1
+        },
+        {
+          "id": "Volkodlak_Sheepdog_02",
+          "level": 98,
+          "hp": 4617595,
+          "quantity": 1
+        },
+        {
+          "id": "Volkodlak_Beaver_02",
+          "level": 98,
+          "hp": 3729596,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "slot": 4,
+      "label": "Piano 12-2 Seconda Metà",
+      "enemies": [
+        {
+          "id": "Natsaurus_Hookwalker_Primo",
+          "level": 98,
+          "hp": 6604951,
+          "quantity": 1
+        },
+        {
+          "id": "Natsaurus_Hookwalker_Normal",
+          "level": 98,
+          "hp": 660495,
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "slot": 5,
+      "label": "Piano 12-3 Prima Metà",
+      "enemies": [
+        {
+          "id": "Chimera_Starlutra",
+          "level": 100,
+          "hp": 6059007,
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "slot": 6,
+      "label": "Piano 12-3 Seconda Metà",
+      "enemies": [
+        {
+          "id": "Fatuimecha_AMP",
+          "level": 100,
+          "hp": 5795572,
+          "quantity": 1
+        }
+      ]
+    }
+  ]
+}

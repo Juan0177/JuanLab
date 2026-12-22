@@ -1,0 +1,426 @@
+{
+  "version": "v7.3",
+  "period": "Periodo live: 23 Dicembre 2026 ~ 26 Gennaio 2027",
+  "selected_difficulty": "6",
+  "overview": {
+    "title": "Panoramica rotazione",
+    "description": "Tre Nemesi in sequenza (Chimeric Shellspinner, Guardian Blade of Drifting Snow, Battle-Hardened Glacial Wolf).",
+    "points": []
+  },
+  "difficulties": {
+    "3": {
+      "label": "Difficolta 3",
+      "notes": "Difficolta Hard (reference lv90). I nemici usano le forme base.",
+      "bosses": [
+        {
+          "enemy_id": "Chimera_Starlutra",
+          "display_name": "Chimeric Shellspinner: Normal",
+          "level": 90,
+          "advantages": [
+            "Cryo",
+            "Stellar Glimmer",
+            "Danni ad alta frequenza"
+          ],
+          "disadvantages": [
+            "Danni a bassa frequenza"
+          ],
+          "resistances": {
+            "pyro": "130%",
+            "hydro": "130%",
+            "dendro": "130%",
+            "electro": "130%",
+            "anemo": "130%",
+            "cryo": "130%",
+            "geo": "130%",
+            "physical": "130%"
+          },
+          "mechanics": [
+            {
+              "title": "Guscio Robusto",
+              "description": "All'inizio della battaglia la Nemesi si chiude nel guscio e ottiene RES Elementali e Fisica altissime (130%). Ogni colpo le fa accumulare Furia: a Furia piena si infuria, e dopo essersi infuriata due volte scatena un potente attacco rotante."
+            },
+            {
+              "title": "Reazione al Ribaltamento",
+              "description": "Finito l'attacco rotante entra nello Stato Furioso. Se durante l'attacco subisce Radiance: Barlume Astrale, la rotazione si interrompe e lo Stato Furioso inizia in anticipo."
+            },
+            {
+              "title": "Stato Furioso",
+              "description": "In questo stato perde la RES extra del guscio (scende all'80%) e consuma Furia col tempo; quando la Furia finisce esce dallo stato e torna nel guscio."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Snegurochka_Contessa_02",
+          "display_name": "Guardian Blade of Drifting Snow: Normal",
+          "level": 90,
+          "advantages": [
+            "Stellar Glimmer",
+            "Electro",
+            "Anemo",
+            "Pyro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "10%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Bara di Ghiaccio",
+              "description": "Sotto una certa soglia di PS si chiude, una sola volta per sfida, in una Bara di Ghiaccio protetta da un Ward Cryo (42 unità) e scatena tempeste gelide attorno a sé. Se non distruggi la Bara recupera PS e contrattacca con spade di ghiaccio; se la distruggi resta indebolita per un po' (tutte le RES a -40%) e subisce danni di contraccolpo."
+            },
+            {
+              "title": "Punti deboli",
+              "description": "Con Radiance: Barlume Astrale attivo, gli attacchi Electro e Anemo rompono la Bara molto più in fretta; anche Pyro aiuta a sciogliere il Ward Cryo."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Magbeast_Steppenwolf_02",
+          "display_name": "Battle-Hardened Glacial Wolf: Normal",
+          "level": 90,
+          "advantages": [
+            "Turbine Pyro",
+            "Turbine Electro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "50%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Spirito Ancestrale del Lupo",
+              "description": "Evoca uno Spirito Ancestrale del Lupo che gli aumenta molto tutte le RES Elementali e Fisica. Lo spirito ha un Ward Cryo speciale (24 unità) che si rompe solo con il Turbine Pyro o Electro: rotto il Ward lo spirito svanisce e il lupo resta paralizzato per un po'."
+            }
+          ]
+        }
+      ]
+    },
+    "4": {
+      "label": "Difficolta 4",
+      "notes": "Difficolta Menacing (lv100): i personaggi non possono essere schierati piu volte.",
+      "bosses": [
+        {
+          "enemy_id": "Chimera_Starlutra",
+          "display_name": "Chimeric Shellspinner: Earthen Shell",
+          "level": 100,
+          "advantages": [
+            "Cryo",
+            "Stellar Glimmer",
+            "Danni ad alta frequenza"
+          ],
+          "disadvantages": [
+            "Danni a bassa frequenza"
+          ],
+          "resistances": {
+            "pyro": "130%",
+            "hydro": "130%",
+            "dendro": "130%",
+            "electro": "130%",
+            "anemo": "130%",
+            "cryo": "130%",
+            "geo": "130%",
+            "physical": "130%"
+          },
+          "mechanics": [
+            {
+              "title": "Guscio Robusto",
+              "description": "All'inizio della battaglia la Nemesi si chiude nel guscio e ottiene RES Elementali e Fisica altissime (130%). Ogni colpo le fa accumulare Furia: a Furia piena si infuria, e dopo essersi infuriata due volte scatena un potente attacco rotante."
+            },
+            {
+              "title": "Reazione al Ribaltamento",
+              "description": "Finito l'attacco rotante entra nello Stato Furioso. Se durante l'attacco subisce Radiance: Barlume Astrale, la rotazione si interrompe e lo Stato Furioso inizia in anticipo."
+            },
+            {
+              "title": "Stato Furioso",
+              "description": "In questo stato perde la RES extra del guscio (scende all'80%) e consuma Furia col tempo; quando la Furia finisce esce dallo stato e torna nel guscio."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Snegurochka_Contessa_02",
+          "display_name": "Guardian Blade of Drifting Snow: Reprise",
+          "level": 100,
+          "advantages": [
+            "Stellar Glimmer",
+            "Electro",
+            "Anemo",
+            "Pyro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "10%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Bara di Ghiaccio",
+              "description": "Sotto una certa soglia di PS si chiude, una sola volta per sfida, in una Bara di Ghiaccio protetta da un Ward Cryo (42 unità) e scatena tempeste gelide attorno a sé. Se non distruggi la Bara recupera PS e contrattacca con spade di ghiaccio; se la distruggi resta indebolita per un po' (tutte le RES a -40%) e subisce danni di contraccolpo."
+            },
+            {
+              "title": "Punti deboli",
+              "description": "Con Radiance: Barlume Astrale attivo, gli attacchi Electro e Anemo rompono la Bara molto più in fretta; anche Pyro aiuta a sciogliere il Ward Cryo."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Magbeast_Steppenwolf_02",
+          "display_name": "Battle-Hardened Glacial Wolf: Resilient Soul",
+          "level": 100,
+          "advantages": [
+            "Turbine Pyro",
+            "Turbine Electro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "50%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Spirito Ancestrale del Lupo",
+              "description": "Evoca uno Spirito Ancestrale del Lupo che gli aumenta molto tutte le RES Elementali e Fisica. Lo spirito ha un Ward Cryo speciale (24 unità) che si rompe solo con il Turbine Pyro o Electro: rotto il Ward lo spirito svanisce e il lupo resta paralizzato per un po'."
+            }
+          ]
+        }
+      ]
+    },
+    "5": {
+      "label": "Difficolta 5",
+      "notes": "Difficolta Fearless (lv105): nemici potenziati dalla Ley Line; i personaggi non possono essere schierati piu volte.",
+      "bosses": [
+        {
+          "enemy_id": "Chimera_Starlutra",
+          "display_name": "Chimeric Shellspinner: Immutable Chitin",
+          "level": 105,
+          "hp": 12780284,
+          "advantages": [
+            "Cryo",
+            "Stellar Glimmer",
+            "Danni ad alta frequenza"
+          ],
+          "disadvantages": [
+            "Danni a bassa frequenza"
+          ],
+          "resistances": {
+            "pyro": "130%",
+            "hydro": "130%",
+            "dendro": "130%",
+            "electro": "130%",
+            "anemo": "130%",
+            "cryo": "130%",
+            "geo": "130%",
+            "physical": "130%"
+          },
+          "mechanics": [
+            {
+              "title": "Guscio Robusto: Rinforzato",
+              "description": "Si chiude nel guscio con tutte le RES al 130%. Accumula Furia quando subisce danni: 1 per i danni normali, 3 per i danni Cryo e 10 per i danni Cryo da Barlume Astrale. A 80 di Furia tutte le RES scendono all'80%."
+            },
+            {
+              "title": "Reazione al Ribaltamento a Più Fasi",
+              "description": "A 320 di Furia esegue l'attacco rotante (danni Cryo continui e un forte colpo Pyro finale), poi entra nello Stato Furioso. Le reazioni di Barlume Astrale interrompono la rotazione: entra subito nello Stato Furioso, perde il 5% dei PS e rilascia 3 particelle Pyro e Cryo."
+            },
+            {
+              "title": "Stato Furioso",
+              "description": "Perde la RES extra del guscio: tutte le RES al 10% e RES Cryo al -30%. Consuma Furia col tempo e, quando finisce, torna nel guscio."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Snegurochka_Contessa_02",
+          "display_name": "Guardian Blade of Drifting Snow: Endless Reverberation",
+          "level": 105,
+          "hp": 10335042,
+          "advantages": [
+            "Stellar Glimmer",
+            "Pyro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "10%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Bara di Ghiaccio: Doppio Reticolo",
+              "description": "All'80% dei PS si chiude nella Bara con uno Scudo Cryo da 42 unità, fino a 2 volte (la seconda poco dopo aver rotto la prima). Rotto lo scudo perde il 10% dei PS e ha tutte le RES a -40% per 10 s; se non lo rompi entro 20 s recupera il 10% dei PS."
+            },
+            {
+              "title": "Bara di Ghiaccio: Reticolo Distorto",
+              "description": "Se lo scudo subisce reazioni di Barlume Astrale si trasforma in una Barriera Cryo pari al 15% dei PS; distrutta la Barriera, la Nemesi perde fino a un altro 9% dei PS. La Barriera mostra i numeri del danno, quindi fa scattare anche gli effetti delle armi Favonius e Sacrificali."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Magbeast_Steppenwolf_02",
+          "display_name": "Battle-Hardened Glacial Wolf: Glacial Soul",
+          "level": 105,
+          "hp": 9996869,
+          "advantages": [
+            "Turbine Pyro",
+            "Turbine Electro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "50%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Spirito Ancestrale del Lupo: Manifestazione",
+              "description": "Dall'inizio della battaglia entra nello stato «Ira dei Lupi» e blocca tutti i danni. Lo rompi esaurendo lo Scudo Cryo da 24 unità con il Turbine Pyro o Electro, oppure infliggendo danni pari al 300% dei suoi PS massimi."
+            },
+            {
+              "title": "Rottura",
+              "description": "Uscito dallo stato ha tutte le RES a -70% per 13 s e perde PS pari al 60% dei danni Pyro e Anemo bloccati più il 10% degli altri, fino al 40% dei PS: più danni assorbe lo scudo, più forte è il contraccolpo."
+            }
+          ]
+        }
+      ]
+    },
+    "6": {
+      "label": "Difficolta 6",
+      "notes": "Difficolta Dire (lv110): massima difficolta. Disturbo al massimo: anche gli Exalted Ones sono interferiti e i loro Eminent Boon non hanno effetto.",
+      "bosses": [
+        {
+          "enemy_id": "Chimera_Starlutra",
+          "display_name": "Chimeric Shellspinner: Immutable Chitin",
+          "level": 110,
+          "hp": 37738913,
+          "advantages": [
+            "Cryo",
+            "Stellar Glimmer",
+            "Danni ad alta frequenza"
+          ],
+          "disadvantages": [
+            "Danni a bassa frequenza"
+          ],
+          "resistances": {
+            "pyro": "130%",
+            "hydro": "130%",
+            "dendro": "130%",
+            "electro": "130%",
+            "anemo": "130%",
+            "cryo": "130%",
+            "geo": "130%",
+            "physical": "130%"
+          },
+          "mechanics": [
+            {
+              "title": "Guscio Robusto: Rinforzato",
+              "description": "Si chiude nel guscio con tutte le RES al 130%. Accumula Furia quando subisce danni: 1 per i danni normali, 3 per i danni Cryo e 10 per i danni Cryo da Barlume Astrale. A 80 di Furia tutte le RES scendono all'80%."
+            },
+            {
+              "title": "Reazione al Ribaltamento a Più Fasi",
+              "description": "A 320 di Furia esegue l'attacco rotante (danni Cryo continui e un forte colpo Pyro finale), poi entra nello Stato Furioso. Le reazioni di Barlume Astrale interrompono la rotazione: entra subito nello Stato Furioso, perde il 5% dei PS e rilascia 3 particelle Pyro e Cryo."
+            },
+            {
+              "title": "Stato Furioso",
+              "description": "Perde la RES extra del guscio: tutte le RES al 10% e RES Cryo al -30%. Consuma Furia col tempo e, quando finisce, torna nel guscio."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Snegurochka_Contessa_02",
+          "display_name": "Guardian Blade of Drifting Snow: Endless Reverberation",
+          "level": 110,
+          "hp": 21871490,
+          "advantages": [
+            "Stellar Glimmer",
+            "Pyro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "10%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Bara di Ghiaccio: Doppio Reticolo",
+              "description": "All'80% dei PS si chiude nella Bara con uno Scudo Cryo da 42 unità, fino a 2 volte (la seconda poco dopo aver rotto la prima). Rotto lo scudo perde il 10% dei PS e ha tutte le RES a -40% per 10 s; se non lo rompi entro 20 s recupera il 10% dei PS."
+            },
+            {
+              "title": "Bara di Ghiaccio: Reticolo Distorto",
+              "description": "Se lo scudo subisce reazioni di Barlume Astrale si trasforma in una Barriera Cryo pari al 15% dei PS; distrutta la Barriera, la Nemesi perde fino a un altro 9% dei PS. La Barriera mostra i numeri del danno, quindi fa scattare anche gli effetti delle armi Favonius e Sacrificali."
+            }
+          ]
+        },
+        {
+          "enemy_id": "Magbeast_Steppenwolf_02",
+          "display_name": "Battle-Hardened Glacial Wolf: Glacial Soul",
+          "level": 110,
+          "hp": 20201855,
+          "advantages": [
+            "Turbine Pyro",
+            "Turbine Electro"
+          ],
+          "disadvantages": [],
+          "resistances": {
+            "pyro": "10%",
+            "hydro": "10%",
+            "dendro": "10%",
+            "electro": "10%",
+            "anemo": "50%",
+            "cryo": "10%",
+            "geo": "10%",
+            "physical": "10%"
+          },
+          "mechanics": [
+            {
+              "title": "Spirito Ancestrale del Lupo: Manifestazione",
+              "description": "Dall'inizio della battaglia entra nello stato «Ira dei Lupi» e blocca tutti i danni. Lo rompi esaurendo lo Scudo Cryo da 24 unità con il Turbine Pyro o Electro, oppure infliggendo danni pari al 300% dei suoi PS massimi."
+            },
+            {
+              "title": "Rottura",
+              "description": "Uscito dallo stato ha tutte le RES a -70% per 13 s e perde PS pari al 60% dei danni Pyro e Anemo bloccati più il 10% degli altri, fino al 40% dei PS: più danni assorbe lo scudo, più forte è il contraccolpo."
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
