@@ -1,8 +1,9 @@
-// Tema di JuanLab (Notte JuanLab, Genshin Optimizer, Stellar): applicato subito, prima che la pagina si disegni,
+// Tema di JuanLab (Minimal OLED, Notte JuanLab, Genshin Optimizer, Stellar): applicato subito, prima che la pagina si disegni,
 // e scelto col selettore in basso a sinistra. La scelta resta nel browser (localStorage).
 (function () {
   var KEY = 'juanlab-palette';
   var THEMES = [
+    ['oled', 'Minimal OLED'],
     ['juanlab', 'Notte JuanLab'],
     ['go', 'Genshin Optimizer'],
     ['stellar', 'Stellar']
@@ -10,11 +11,11 @@
   var valid = function (value) {
     return THEMES.some(function (theme) { return theme[0] === value; });
   };
-  var current = 'juanlab';
+  var current = 'oled';
   try {
     var saved = localStorage.getItem(KEY);
     if (valid(saved)) current = saved;
-  } catch (e) { /* senza localStorage resta Notte JuanLab */ }
+  } catch (e) { /* senza localStorage resta Minimal OLED */ }
   document.documentElement.setAttribute('data-palette', current);
 
   function addPicker() {
