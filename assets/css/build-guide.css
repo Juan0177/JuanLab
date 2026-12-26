@@ -1161,3 +1161,24 @@ i.bg-ava-none { display: inline-block; }
 .bg-piece-dlg footer button { width: auto; margin: 0; }
 @media (max-width: 480px) { .bg-dlg-fields { grid-template-columns: minmax(0, 1fr); } }
 .bg-dlg-note.is-err { color: var(--guide-red); }
+
+/* Badge "Sperimentale" (parti del calcolatore ancora in prova) */
+.bg-exp {
+  display: inline-block;
+  margin: 0 0.4em;
+  padding: 0.05em 0.45em;
+  border: 1px solid rgba(242, 196, 109, 0.55);
+  border-radius: 4px;
+  color: #f2c46d;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+  cursor: help;
+}
+.bg-tips li > .bg-exp:first-child { margin-left: 0; }
+/* nel riquadro va sul bordo in alto a destra: non copre l'etichetta e il valore resta allineato agli altri riquadri */
+.bg-kpi:has(.bg-exp) { position: relative; }
+.bg-kpi > span .bg-exp { position: absolute; top: -0.65rem; right: 0.7rem; margin: 0; background: rgb(var(--jl-panel-rgb)); }
