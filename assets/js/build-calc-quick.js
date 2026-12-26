@@ -553,8 +553,6 @@
       const g = GUIDE[state.char.id || state.char.i];
       return state.scale || (g && SCALES[g.scala] ? g.scala : state.char.s);
     }
-    // Badge per le parti ancora sperimentali (rapporto CRIT 1:2 / 1:3)
-    const EXP_BADGE = '<span class="bg-exp" title="Funzionalit&agrave; sperimentale: i consigli sul rapporto possono cambiare">Sperimentale</span>';
     const SCALE_PCT = { atk: 'ATT%', hp: 'PS%', def: 'DIF%', em: 'Maestria' };
     function drawMains() {
       const sc = scale();
@@ -739,7 +737,7 @@
             : CD <= cdIdeal + 0.4 * crCap ? '1:3, ideale.'
               : combatCr < 65 ? 'oltre l&rsquo;1:3: serve pi&ugrave; <b>Tasso</b>.'
                 : 'oltre l&rsquo;1:3.';
-        tips.push(`${EXP_BADGE}Rapporto in combattimento 1 : ${fmt(ratio)}: ${verdict}${nextRoll ? ` ${nextRoll}` : ''}`);
+        tips.push(`Rapporto in combattimento 1 : ${fmt(ratio)}: ${verdict}${nextRoll ? ` ${nextRoll}` : ''}`);
       }
       notes.forEach((n) => tips.push(n));
 
@@ -810,7 +808,7 @@
             <p class="bg-kpi-how"><b>${critState.title}:</b> ${critState.how} <a href="#q-critsrc">Da dove arriva &darr;</a></p>
           </div>
           <div class="bg-kpi ${cdState.cls}">
-            <span>${ICON.cd}DAN da CRIT${EXP_BADGE}</span>
+            <span>${ICON.cd}DAN da CRIT</span>
             <b>${fmt(CD)}%</b>
             <strong>${cdState.label}</strong>
             <i class="bg-meter" aria-hidden="true"><i style="width:${Math.min(CD / Math.max(3.5 * crCap, 1), 1) * 100}%"></i>${[2, 3].map((t) => `<em style="left:${(t / 3.5) * 100}%"></em>`).join('')}</i>
